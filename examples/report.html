@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير تدقيق الصفحة</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f0f4fa;
+  color: #162439;
+  font: 1rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { max-width: 58rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header, .card {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  margin-block-end: 1.25rem;
+  border-radius: .8rem;
+  background: white;
+  border: 1px solid #d3dce9;
+}
+header { border-block-start: .3rem solid #146873; }
+h1, h2, h3, p { margin: 0 0 .7rem; }
+.badge {
+  display: inline-block;
+  border: 1px solid #146873;
+  border-radius: 1rem;
+  padding: .2rem .8rem;
+  color: #084953;
+  background: #e8f7f7;
+  font-weight: 700;
+}
+.group { margin-block: 1.2rem; }
+.group h2, .group h3, .group h4 { margin: 0; font-size: 1rem; }
+.fail { color: #8f2035; }
+.warn { color: #785200; }
+.pass { color: #226041; }
+ul { margin-block: .35rem 0; padding-inline-start: 1.5rem; }
+li { margin-block: .3rem; }
+.url { direction: ltr; unicode-bidi: isolate; }
+@media print {
+  body { background: white; }
+  main { max-width: none; padding: 0; }
+  header, .card { padding: .75rem; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>تقرير تدقيق الصفحة</h1>
+<p class="badge">الدرجة 83/100 · التقدير B</p>
+</header>
+<div class="card">
+<section class="group">
+<h2 class="fail">إخفاق</h2>
+<ul>
+<li><bdi dir="ltr"><strong>content-length</strong></bdi> — يحتوي النص على أقل من 150 كلمة.</li>
+<li><bdi dir="ltr"><strong>structured-data</strong></bdi> — أضف بيانات منظّمة صالحة بصيغة JSON-LD.</li>
+<li><bdi dir="ltr"><strong>og-tags</strong></bdi> — أضف العنوان والوصف والصورة للمشاركة عبر Open Graph.</li>
+</ul>
+</section>
+<section class="group">
+<h2 class="warn">تحذير</h2>
+<ul>
+<li><bdi dir="ltr"><strong>links</strong></bdi> — أضف رابطًا من النوع المفقود، الداخلي أو الخارجي.</li>
+</ul>
+</section>
+<section class="group">
+<h2 class="pass">ناجح</h2>
+<ul>
+<li><bdi dir="ltr"><strong>html-lang-dir</strong></bdi> — اللغة عربية واتجاه الصفحة من اليمين إلى اليسار.</li>
+<li><bdi dir="ltr"><strong>title-length</strong></bdi> — طول عنوان الصفحة ضمن النطاق المطلوب.</li>
+<li><bdi dir="ltr"><strong>title-keyword</strong></bdi> — تظهر العبارة المفتاحية قرب بداية العنوان.</li>
+<li><bdi dir="ltr"><strong>meta-description</strong></bdi> — يستوفي الوصف التعريفي المتطلبات.</li>
+<li><bdi dir="ltr"><strong>h1</strong></bdi> — يستوفي العنوان الرئيسي المتطلبات.</li>
+<li><bdi dir="ltr"><strong>heading-structure</strong></bdi> — تتدرّج مستويات العناوين دون تخطٍّ.</li>
+<li><bdi dir="ltr"><strong>keyword-first-paragraph</strong></bdi> — تظهر العبارة المفتاحية في أول 100 كلمة.</li>
+<li><bdi dir="ltr"><strong>keyword-density</strong></bdi> — كثافة العبارة المفتاحية ضمن النطاق المطلوب.</li>
+<li><bdi dir="ltr"><strong>image-alt</strong></bdi> — لا توجد صور تفتقر إلى نص بديل.</li>
+<li><bdi dir="ltr"><strong>canonical</strong></bdi> — الرابط الأساسي للصفحة مطلق.</li>
+<li><bdi dir="ltr"><strong>robots</strong></bdi> — لا تمنع توجيهات برامج الزحف فهرسة الصفحة.</li>
+<li><bdi dir="ltr"><strong>arabic-url</strong></bdi> — مسار الرابط قصير ولا يحتوي على أحرف عربية.</li>
+<li><bdi dir="ltr"><strong>hreflang</strong></bdi> — لا توجد روابط بديلة محددة حسب اللغة.</li>
+<li><bdi dir="ltr"><strong>readability-ar</strong></bdi> — متوسط طول الجملة ٢٠ كلمة أو أقل.</li>
+<li><bdi dir="ltr"><strong>mixed-digits</strong></bdi> — النص الظاهر لا يخلط بين أشكال الأرقام.</li>
+<li><bdi dir="ltr"><strong>meta-viewport</strong></bdi> — عرض الصفحة مضبوط وفق عرض الجهاز.</li>
+</ul>
+</section>
+</div>
+</main>
+</body>
+</html>

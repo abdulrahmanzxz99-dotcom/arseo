@@ -1,0 +1,49 @@
+{
+  "name": "arseo",
+  "version": "0.3.0",
+  "description": "Arabic-aware on-page SEO auditing for individual pages and websites.",
+  "keywords": [
+    "seo",
+    "arabic",
+    "arabic-seo",
+    "audit",
+    "sitemap",
+    "cli",
+    "hreflang",
+    "on-page-seo"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "bin": {
+    "arseo": "./bin/arseo.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.d.ts",
+    "README*",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdulrahmanzxz99-dotcom/arseo.git"
+  },
+  "homepage": "https://github.com/abdulrahmanzxz99-dotcom/arseo#readme",
+  "bugs": {
+    "url": "https://github.com/abdulrahmanzxz99-dotcom/arseo/issues"
+  },
+  "author": "abdulrahmanzxz99-dotcom",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
