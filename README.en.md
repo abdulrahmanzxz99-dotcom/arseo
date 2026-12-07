@@ -1,6 +1,6 @@
 # arseo
 
-[![npm version](https://img.shields.io/npm/v/arseo)](https://www.npmjs.com/package/arseo)
+[![npm version](https://img.shields.io/npm/v/arabic-seo-audit)](https://www.npmjs.com/package/arabic-seo-audit)
 [![CI](https://github.com/abdulrahmanzxz99-dotcom/arseo/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulrahmanzxz99-dotcom/arseo/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -13,9 +13,9 @@ arseo audits on-page SEO for Arabic content. A literal search for `سيارة` c
 Use Node.js 18 or later. The CLI and library have zero runtime dependencies.
 
 ```sh
-npx arseo --help
+npx arabic-seo-audit --help
 npm install -g arseo
-npm install arseo
+npm install arabic-seo-audit
 ```
 
 The global install makes `arseo` available on your PATH. Install `arseo` in your project to use the library. Run the local-file examples below from the repository root.
@@ -27,7 +27,7 @@ The global install makes `arseo` available on your PATH. Install `arseo` in your
 Pass an HTML file or an absolute HTTP(S) URL. Arabic is the default report language.
 
 ```sh
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --lang en
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --lang en
 ```
 
 The output begins with these lines.
@@ -38,10 +38,10 @@ Score 83/100 · Grade B
 ```
 
 ```sh
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --json
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --md
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --html report.html
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --min-score 85
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --json
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --md
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --html report.html
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --min-score 85
 ```
 
 `--json` prints a JSON object with `score`, `grade`, `checks`, and `stats`. `--md` prints Markdown. `--html` writes a standalone, printable report to the given path. The last command still prints the report and exits with code 1 because the score is below 85. Usage and input errors exit with code 2. Terminal colors require a TTY and are disabled when `NO_COLOR` is set.
@@ -51,7 +51,7 @@ See the [sample HTML page](examples/arabic-page.html) and its generated [HTML re
 ### Audit a site
 
 ```sh
-npx arseo site https://example.com --limit 1 --concurrency 1 --lang en --md
+npx arabic-seo-audit site https://example.com --limit 1 --concurrency 1 --lang en --md
 ```
 
 The Markdown report begins with these lines.
@@ -67,7 +67,7 @@ Site audits start from `/sitemap.xml` when available and otherwise follow intern
 ### Suggest spelling variants
 
 ```sh
-npx arseo variants "أين"
+npx arabic-seo-audit variants "أين"
 ```
 
 ```text
@@ -82,7 +82,7 @@ npx arseo variants "أين"
 ### Generate a slug
 
 ```sh
-npx arseo slug "دليل السيارات ٢٠٢٦"
+npx arabic-seo-audit slug "دليل السيارات ٢٠٢٦"
 ```
 
 ```text
@@ -92,8 +92,8 @@ dlil-siarat-2026
 ### Help and version
 
 ```sh
-npx arseo -h
-npx arseo --version
+npx arabic-seo-audit -h
+npx arabic-seo-audit --version
 ```
 
 `-h` and `--help` print bilingual help. `--version` prints the installed package version, for example `0.1.0`.
@@ -105,7 +105,7 @@ Use these examples in an ES module at the repository root.
 ```js
 import { readFile } from 'node:fs/promises';
 import { audit, auditSite, extract, matchesKeyword, normalize, tokenize,
-  stem, keywordVariants, suggestSlug, CHECKS } from 'arseo';
+  stem, keywordVariants, suggestSlug, CHECKS } from 'arabic-seo-audit';
 
 const html = await readFile('examples/arabic-page.html', 'utf8');
 const page = audit(html, {

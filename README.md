@@ -1,6 +1,6 @@
 # arseo
 
-[![إصدار npm](https://img.shields.io/npm/v/arseo)](https://www.npmjs.com/package/arseo)
+[![إصدار npm](https://img.shields.io/npm/v/arabic-seo-audit)](https://www.npmjs.com/package/arabic-seo-audit)
 [![الاختبارات](https://github.com/abdulrahmanzxz99-dotcom/arseo/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulrahmanzxz99-dotcom/arseo/actions/workflows/ci.yml)
 [![رخصة MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -13,9 +13,9 @@
 تتطلب الأداة Node.js 18 أو أحدث. تعمل الواجهة والمكتبة دون اعتماديات تشغيلية.
 
 ```sh
-npx arseo --help
+npx arabic-seo-audit --help
 npm install -g arseo
-npm install arseo
+npm install arabic-seo-audit
 ```
 
 يتيح التثبيت العام استخدام الأمر `arseo` مباشرةً. ثبّت الحزمة داخل مشروعك لاستخدام المكتبة. شغّل أمثلة الملفات المحلية من المجلد الرئيسي للمستودع.
@@ -27,7 +27,7 @@ npm install arseo
 مرّر ملف HTML أو عنوان HTTP(S) كاملًا. تعرض الأداة التقرير بالعربية افتراضيًا.
 
 ```sh
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة"
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة"
 ```
 
 تبدأ نتيجة المثال بهذه الأسطر.
@@ -38,10 +38,10 @@ npx arseo audit examples/arabic-page.html -k "سيارة مستعملة"
 ```
 
 ```sh
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --lang en --json
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --md
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --html report.html
-npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --min-score 85
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --lang en --json
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --md
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --html report.html
+npx arabic-seo-audit audit examples/arabic-page.html -k "سيارة مستعملة" --min-score 85
 ```
 
 يطبع `--json` كائنًا يحتوي على `score` و`grade` و`checks` و`stats`. يطبع `--md` تقرير Markdown، ويحفظ `--html` تقريرًا مستقلًا قابلًا للطباعة في الملف المحدد. يظل التقرير ظاهرًا مع `--min-score`، وتكون قيمة الخروج 1 إن انخفضت الدرجة عن الحد. تُرجع أخطاء الاستخدام والمدخلات القيمة 2. تظهر الألوان في الطرفية التفاعلية، ويمكن تعطيلها بتعيين `NO_COLOR`.
@@ -51,7 +51,7 @@ npx arseo audit examples/arabic-page.html -k "سيارة مستعملة" --min-s
 ### تدقيق موقع
 
 ```sh
-npx arseo site https://example.com --limit 1 --concurrency 1 --md
+npx arabic-seo-audit site https://example.com --limit 1 --concurrency 1 --md
 ```
 
 يبدأ تقرير Markdown هكذا.
@@ -67,7 +67,7 @@ https://example.com/
 ### اقتراح الصيغ الإملائية
 
 ```sh
-npx arseo variants "أين"
+npx arabic-seo-audit variants "أين"
 ```
 
 ```text
@@ -82,7 +82,7 @@ npx arseo variants "أين"
 ### توليد مسار مختصر للرابط
 
 ```sh
-npx arseo slug "دليل السيارات ٢٠٢٦"
+npx arabic-seo-audit slug "دليل السيارات ٢٠٢٦"
 ```
 
 ```text
@@ -92,8 +92,8 @@ dlil-siarat-2026
 ### المساعدة والإصدار
 
 ```sh
-npx arseo -h
-npx arseo --version
+npx arabic-seo-audit -h
+npx arabic-seo-audit --version
 ```
 
 يعرض `-h` أو `--help` المساعدة بالعربية والإنجليزية. يطبع `--version` رقم الإصدار المثبّت، مثل `0.1.0`.
@@ -105,7 +105,7 @@ npx arseo --version
 ```js
 import { readFile } from 'node:fs/promises';
 import { audit, auditSite, extract, matchesKeyword, normalize, tokenize,
-  stem, keywordVariants, suggestSlug, CHECKS } from 'arseo';
+  stem, keywordVariants, suggestSlug, CHECKS } from 'arabic-seo-audit';
 
 const html = await readFile('examples/arabic-page.html', 'utf8');
 const page = audit(html, {
